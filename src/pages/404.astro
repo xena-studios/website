@@ -1,10 +1,7 @@
 ---
-// A page that doesn't exist: the same page as home, with the way back first.
+// A page that doesn't exist: the same page as home, with the way back.
 import XenaLogo from "../components/XenaLogo.astro";
-import { projects } from "../data/links";
 import Page from "../layouts/Page.astro";
-
-const lead = projects.find((p) => p.href);
 ---
 
 <Page title="Not found · Xena Studios">
@@ -24,19 +21,6 @@ const lead = projects.find((p) => p.href);
           <span class="what">what we make, and where to find it</span>
         </a>
       </li>
-      {
-        lead && (
-          <li>
-            <a class="item" href={lead.href}>
-              <span class="name">
-                {lead.name}
-                <span class="go" aria-hidden="true">↗</span>
-              </span>
-              <span class="what">{lead.what}</span>
-            </a>
-          </li>
-        )
-      }
     </ul>
   </nav>
 </Page>

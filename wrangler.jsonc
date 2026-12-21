@@ -1,8 +1,8 @@
 // xenastudios.co: the Astro build (dist/) as a Cloudflare Worker with static assets only,
 // no Worker code, as Raptr's site. Headers, the CSP among them, are in public/_headers.
-// The same Worker as the site before 2026-12-12, so a deploy replaces it.
+// Studio Workers are named xena-…; this one was xenastudios-website until 2026-12-21.
 {
-  "name": "xenastudios-website",
+  "name": "xena-website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

@@ -7,6 +7,8 @@ All notable changes are listed here, newest first, following
 
 ### Changed
 
+- **The Worker is `xena-website`**, as the studio's Workers are named (it was
+  `xenastudios-website`); renamed in place, so xenastudios.co stayed attached.
 - **Tagline:** "tools for hosting and playing games" (it was "game servers, and the tools
   to run them"), on the page, in its description and in the link preview from the brand
   repository.

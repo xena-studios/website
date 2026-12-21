@@ -1,4 +1,4 @@
-# Deploys xenastudios.co to the xenastudios-website Cloudflare Worker (wrangler.jsonc):
+# Deploys xenastudios.co to the xena-website Cloudflare Worker (wrangler.jsonc):
 # after CI passes on main, or by hand. The Cloudflare token is in the production
 # environment, which only main can use, and only the deploy step sees it.
 name: Deploy

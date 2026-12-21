@@ -95,6 +95,7 @@ a:focus-visible {
 
 h1 {
   margin: 0;
+  font-weight: inherit;
 }
 
 .logo {
@@ -104,10 +105,28 @@ h1 {
   color: var(--text);
 }
 
+/* The logo as a way home (the 404). */
+.home {
+  display: inline-block;
+  transition: opacity var(--hover) ease;
+}
+
 .tagline {
   margin: 0.875rem 0 0;
   font-size: 0.9375rem;
   color: var(--faint);
+}
+
+/* A page's status, such as 404, beside its line: the brand's accent, outlined. */
+.code {
+  margin-right: 0.625rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid rgb(92 180 255 / 0.35);
+  border-radius: 5px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  vertical-align: 0.05em;
 }
 
 /* --- what we make ---------------------------------------------------------------------- */
@@ -202,6 +221,7 @@ footer {
   padding-top: 1.75rem;
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.75rem 1.75rem;
   font-size: 0.875rem;
   color: var(--faint);
@@ -256,6 +276,10 @@ footer .copy {
   .item:hover,
   .out:hover {
     color: var(--text);
+  }
+
+  .home:hover {
+    opacity: 0.8;
   }
 
   .item:hover .go {

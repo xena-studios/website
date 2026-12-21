@@ -1,32 +1,42 @@
 ---
+// A page that doesn't exist: the same page as home, with the way back first.
 import XenaLogo from "../components/XenaLogo.astro";
-import "../styles/site.css";
+import { projects } from "../data/links";
+import Page from "../layouts/Page.astro";
+
+const lead = projects.find((p) => p.href);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Not found · Xena Studios</title>
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#06080D" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <a href="/" aria-label="Xena Studios, home"><XenaLogo class="logo" /></a>
-        <p class="tagline">nothing here</p>
-      </header>
-      <ul class="links">
-        <li>
-          <a class="item lead" href="/">
-            <span class="name">home</span>
-            <span class="what">what we make, and where to find it</span>
-          </a>
-        </li>
-      </ul>
-    </main>
-  </body>
-</html>
+<Page title="Not found · Xena Studios">
+  <header>
+    <a class="home" href="/" aria-label="Xena Studios, home"><XenaLogo class="logo" /></a>
+    <h1 class="tagline"><span class="code">404</span> this page doesn't exist</h1>
+  </header>
+
+  <nav aria-label="Where to go">
+    <ul class="links">
+      <li>
+        <a class="item lead" href="/">
+          <span class="name">
+            back home
+            <span class="go" aria-hidden="true">→</span>
+          </span>
+          <span class="what">what we make, and where to find it</span>
+        </a>
+      </li>
+      {
+        lead && (
+          <li>
+            <a class="item" href={lead.href}>
+              <span class="name">
+                {lead.name}
+                <span class="go" aria-hidden="true">↗</span>
+              </span>
+              <span class="what">{lead.what}</span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </nav>
+</Page>

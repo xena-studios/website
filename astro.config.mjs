@@ -1,12 +1,17 @@
-// xenastudios.co: one static page, built to dist/ and served by a Cloudflare Worker with
-// static assets only (wrangler.jsonc). No client JavaScript.
+// xenastudios.co: the home page and a 404, built to static files in dist/ and served by a
+// Cloudflare Worker with static assets only (wrangler.jsonc). No client JavaScript.
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://xenastudios.co",
-  // public/_headers allows styles only from files, so none are inlined.
-  build: { inlineStylesheets: "never", format: "directory" },
+  output: "static",
+  trailingSlash: "ignore",
+  // Hashed build files go in /assets (cached forever by public/_headers). Styles are files,
+  // never inlined, since the CSP's style-src is 'self'.
+  build: { assets: "assets", inlineStylesheets: "never", format: "directory" },
   devToolbar: { enabled: false },
-  // The CSP allows fonts only from files: never inline one as a data: URL.
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    // Fonts are files, not data: URLs, since the CSP's font-src is 'self'.
+    build: { assetsInlineLimit: 0 },
+  },
 });

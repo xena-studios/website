@@ -7,6 +7,11 @@ All notable changes are listed here, newest first, following
 
 ### Changed
 
+- **The 404 page** is the home page's: the logo leads home, "404" in Ion Blue beside the
+  line, then the way back and Raptr as links with their hover arrows, the footer, the sky
+  and the arrival. Both pages share one layout (`src/layouts/Page.astro`).
+- **Build files** go in `/assets`, as on Raptr's and Marble's sites (it was `/_astro`), cached
+  for good by `public/_headers`. The footer's links and copyright share a baseline.
 - **Footer:** the copyright is in mono upper case, as the brand's footer rule says.
 - **The Worker is `xena-website`**, as the studio's Workers are named (it was
   `xenastudios-website`); renamed in place, so xenastudios.co stayed attached.

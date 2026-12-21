@@ -16,13 +16,13 @@ pnpm check     # Biome and astro check
 pnpm build     # to dist/
 ```
 
-| What                                                          | Where                                                                                                                              |
-| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| The projects and links the page lists                         | [src/data/links.ts](src/data/links.ts)                                                                                             |
-| The page                                                      | [src/pages/index.astro](src/pages/index.astro), styled by [src/styles/site.css](src/styles/site.css)                               |
-| The logo                                                      | [src/components/XenaLogo.astro](src/components/XenaLogo.astro), from the [brand repository](https://github.com/xena-studios/brand) |
-| Favicon, iOS icon and link preview                            | [public/](public/), copied unchanged from the brand repository                                                                     |
-| Security headers (a strict CSP: no scripts, no inline styles) | [public/_headers](public/_headers)                                                                                                 |
+| What                                                          | Where                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The projects and links the page lists                         | [src/data/links.ts](src/data/links.ts)                                                                                                                                                                                                      |
+| The pages                                                     | [src/pages/index.astro](src/pages/index.astro) and [src/pages/404.astro](src/pages/404.astro), on [src/layouts/Page.astro](src/layouts/Page.astro) (the head, the sky and the footer), styled by [src/styles/site.css](src/styles/site.css) |
+| The logo                                                      | [src/components/XenaLogo.astro](src/components/XenaLogo.astro), from the [brand repository](https://github.com/xena-studios/brand)                                                                                                          |
+| Favicon, iOS icon and link preview                            | [public/](public/), copied unchanged from the brand repository                                                                                                                                                                              |
+| Security headers (a strict CSP: no scripts, no inline styles) | [public/_headers](public/_headers)                                                                                                                                                                                                          |
 
 Add a project to `projects` in `links.ts`. The first one is lit; one without a link shows
 greyed with its status ("not released", "in the works") until it's out, and gets its link

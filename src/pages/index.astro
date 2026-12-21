@@ -1,0 +1,77 @@
+---
+import XenaLogo from "../components/XenaLogo.astro";
+import { elsewhere, projects } from "../data/links";
+import "../styles/site.css";
+
+const description =
+  "Xena Studios makes open-source software for running game servers on computers you own.";
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xena Studios</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#06080D" />
+    <link rel="canonical" href="https://xenastudios.co/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://xenastudios.co/" />
+    <meta property="og:title" content="Xena Studios" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://xenastudios.co/og.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="XENA STUDIOS over a planet's edge lit in blue" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><XenaLogo class="logo" /></h1>
+        <p class="tagline">game servers, and the tools to run them</p>
+      </header>
+
+      <nav aria-label="Projects">
+        <ul class="links">
+          {
+            projects.map((p, i) => (
+              <li>
+                <a class:list={["item", { lead: i === 0 }]} href={p.href}>
+                  <span class="name">{p.name}</span>
+                  <span class="what">{p.what}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <footer>
+        {
+          elsewhere.map((l) => (
+            <a class="out" href={l.href} title={l.what}>
+              {l.name}
+            </a>
+          ))
+        }
+        <span class="copy">&copy; {year} Xena Studios</span>
+      </footer>
+    </main>
+
+    <svg class="horizon" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="rim" cx="50%" cy="100%" r="70%">
+          <stop offset="0" stop-color="#5CB4FF" stop-opacity="0.12" />
+          <stop offset="1" stop-color="#5CB4FF" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="720" cy="1270" rx="1500" ry="1080" fill="url(#rim)" />
+      <ellipse cx="720" cy="1270" rx="1380" ry="1000" fill="#0A0E16" stroke="#5CB4FF" stroke-opacity="0.55" stroke-width="1.2" />
+    </svg>
+  </body>
+</html>

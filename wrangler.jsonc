@@ -1,0 +1,16 @@
+// xenastudios.co: the Astro build (dist/) as a Cloudflare Worker with static assets only,
+// no Worker code, as Raptr's site. Headers, the CSP among them, are in public/_headers.
+// The same Worker as the site before 2026-12-12, so a deploy replaces it.
+{
+  "name": "xenastudios-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Only the custom domain (xenastudios.co, attached by hand): no workers.dev or preview
+  // addresses, and the deploy token never needs DNS access.
+  "workers_dev": false,
+  "preview_urls": false
+}

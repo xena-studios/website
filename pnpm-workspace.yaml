@@ -1,0 +1,9 @@
+# Install scripts allowed to run: esbuild (Vite) and workerd (wrangler) fetch their native
+# binaries.
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: false
+# Two-week rule, as in Raptr: never resolve a package version published less than 14 days
+# ago (in minutes). scripts/check-lock-age.mjs checks the same on pull requests.
+minimumReleaseAge: 20160

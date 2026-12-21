@@ -1,0 +1,6 @@
+Contact: mailto:contact@xenastudios.co
+Contact: https://github.com/xena-studios/.github/blob/main/SECURITY.md
+Expires: 2027-12-21T00:00:00Z
+Preferred-Languages: en
+Policy: https://github.com/xena-studios/.github/blob/main/SECURITY.md
+Canonical: https://xenastudios.co/.well-known/security.txt

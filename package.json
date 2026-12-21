@@ -1,0 +1,28 @@
+{
+  "name": "xena-website",
+  "description": "xenastudios.co: the Xena Studios website.",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "biome check && astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "biome check --write"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.10",
+    "typescript": "6.0.3",
+    "wrangler": "4.170.0"
+  }
+}

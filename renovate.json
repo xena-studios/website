@@ -1,25 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "xenastudios.co's updates, set up as in Raptr. The two-week rule: a version opens a PR only once it's 14 days old. Security fixes come at once, labelled security-fix.",
-  "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests",
-    ":semanticCommitTypeAll(build)",
-    ":semanticCommitScope(deps)"
-  ],
-  "timezone": "Etc/UTC",
-  "schedule": ["before 6am on monday"],
-  "labels": ["dependencies"],
+  "description": "The studio's settings (xena-studios/.github, renovate-config.json), with this site's own rules.",
+  "extends": ["local>xena-studios/.github:renovate-config"],
   "enabledManagers": ["npm", "github-actions"],
-  "minimumReleaseAge": "14 days",
-  "internalChecksFilter": "strict",
-  "osvVulnerabilityAlerts": true,
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "labels": ["dependencies", "security-fix"],
-    "minimumReleaseAge": null,
-    "schedule": ["at any time"]
-  },
   "packageRules": [
     {
       "description": "npm: minor and patch updates together.",
@@ -31,12 +14,6 @@
       "description": "astro check doesn't support TypeScript 7 yet; move together when it does.",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
-    },
-    {
-      "description": "GitHub Actions, once a month.",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions",
-      "schedule": ["before 6am on the first day of the month"]
     }
   ]
 }

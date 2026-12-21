@@ -242,8 +242,12 @@ footer::before {
   transform: scaleX(1);
 }
 
+/* The studio's footer rule (xena-studios/brand): the copyright in mono upper case. */
 footer .copy {
   margin-left: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
 }
 
 /* --- hover: only where there's a real pointer (a tap fires a false hover) ------------------ */

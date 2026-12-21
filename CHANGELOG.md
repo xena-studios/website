@@ -7,6 +7,7 @@ All notable changes are listed here, newest first, following
 
 ### Changed
 
+- **Footer:** the copyright is in mono upper case, as the brand's footer rule says.
 - **The Worker is `xena-website`**, as the studio's Workers are named (it was
   `xenastudios-website`); renamed in place, so xenastudios.co stayed attached.
 - **Tagline:** "tools for hosting and playing games" (it was "game servers, and the tools

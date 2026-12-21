@@ -1,8 +1,8 @@
-<img src="https://raw.githubusercontent.com/xena-studios/brand/main/github/website-banner.png" alt="XENA STUDIOS // WEBSITE over the Ion Blue planet horizon">
+<img src="https://raw.githubusercontent.com/xena-studios/brand/main/github/website-banner.png" alt="XENA STUDIOS // WEBSITE: xenastudios.co. The studio's website. Astro, served by Cloudflare.">
 
-# xenastudios.co
+# Xena Studios website
 
-The Xena Studios website: one page with what we make and where to find it. Astro, built to
+xenastudios.co: one page with what we make and where to find it. Astro, built to
 static files, no client JavaScript, served by a Cloudflare Worker.
 
 ## Working on it

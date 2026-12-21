@@ -24,8 +24,9 @@ pnpm build     # to dist/
 | Favicon, iOS icon and link preview                            | [public/](public/), copied unchanged from the brand repository                                                                     |
 | Security headers (a strict CSP: no scripts, no inline styles) | [public/_headers](public/_headers)                                                                                                 |
 
-A project goes on the page once it's public: add it to `projects` in `links.ts`. The first
-one is lit. Colours, type and the horizon follow the
+Add a project to `projects` in `links.ts`. The first one is lit; one without a link shows
+greyed with its status ("not released", "in the works") until it's out, and gets its link
+then. Colours, type and the horizon follow the
 [brand](https://github.com/xena-studios/brand#the-studio).
 
 ## Deploying

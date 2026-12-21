@@ -4,7 +4,7 @@ import { elsewhere, projects } from "../data/links";
 import "../styles/site.css";
 
 const description =
-  "Xena Studios makes open-source software for running game servers on computers you own.";
+  "Xena Studios makes tools for hosting and playing games: Raptr, a Minecraft client, and EffectDupe.";
 const year = new Date().getFullYear();
 ---
 
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
     <main>
       <header>
         <h1><XenaLogo class="logo" /></h1>
-        <p class="tagline">game servers, and the tools to run them</p>
+        <p class="tagline">tools for hosting and playing games</p>
       </header>
 
       <nav aria-label="Projects">
@@ -41,10 +41,24 @@ const year = new Date().getFullYear();
           {
             projects.map((p, i) => (
               <li>
-                <a class:list={["item", { lead: i === 0 }]} href={p.href}>
-                  <span class="name">{p.name}</span>
-                  <span class="what">{p.what}</span>
-                </a>
+                {p.href ? (
+                  <a class:list={["item", { lead: i === 0 }]} href={p.href}>
+                    <span class="name">
+                      {p.name}
+                      {i === 0 && <span class="dot" aria-hidden="true" />}
+                      <span class="go" aria-hidden="true">↗</span>
+                    </span>
+                    <span class="what">{p.what}</span>
+                  </a>
+                ) : (
+                  <div class="item off">
+                    <span class="name">
+                      {p.name}
+                      <span class="status">{p.status}</span>
+                    </span>
+                    <span class="what">{p.what}</span>
+                  </div>
+                )}
               </li>
             ))
           }
@@ -63,6 +77,7 @@ const year = new Date().getFullYear();
       </footer>
     </main>
 
+    <div class="glow" aria-hidden="true"></div>
     <svg class="horizon" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <radialGradient id="rim" cx="50%" cy="100%" r="70%">

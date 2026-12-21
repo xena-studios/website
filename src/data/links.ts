@@ -1,26 +1,27 @@
-// Everything the page lists. A project goes here once it's public; the first is the one
-// we're most proud of right now, and the page lights it up.
+// Everything the page lists. The first project is lit. One without an `href` isn't out
+// yet: it shows greyed, with its `status`, and no link.
 
-export interface Item {
+export interface Project {
   /** Lower case, as the page shows it. */
   name: string;
-  /** One short line, shown beside the name. */
+  /** One short line, shown under the name. */
   what: string;
-  href: string;
+  href?: string;
+  /** For one that isn't out yet: "not released", "in the works". */
+  status?: string;
 }
 
-export const projects: Item[] = [
+export const projects: Project[] = [
   { name: "raptr", what: "host game servers on your own computer", href: "https://raptr.dev" },
-  { name: "raptr cloud", what: "your servers from anywhere", href: "https://cloud.raptr.dev" },
-  { name: "raptr docs", what: "how it all works", href: "https://raptr.dev/docs" },
   {
-    name: "brand",
-    what: "logos, colours and graphics",
-    href: "https://github.com/xena-studios/brand",
+    name: "unnamed client",
+    what: "a minecraft launcher and client",
+    status: "not released",
   },
+  { name: "effectdupe", what: "a minecraft server", status: "in the works" },
 ];
 
-export const elsewhere: Item[] = [
+export const elsewhere = [
   { name: "github", what: "GitHub", href: "https://github.com/xena-studios" },
   { name: "email", what: "contact@xenastudios.co", href: "mailto:contact@xenastudios.co" },
 ];

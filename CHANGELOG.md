@@ -5,6 +5,21 @@ All notable changes are listed here, newest first, following
 
 ## [Unreleased]
 
+### Changed
+
+- **Tagline:** "tools for hosting and playing games" (it was "game servers, and the tools
+  to run them"), on the page, in its description and in the link preview from the brand
+  repository.
+- **Size:** the page scales with the window: 15px type on a phone, about 16.5px on a 13-inch
+  laptop, 17px at most, with the column, logo and spacing in step.
+- **Motion:** the page arrives once in order: the glow, the horizon rising, then the logo,
+  the tagline, each project and the footer 60ms apart, and the footer's rule drawing in.
+  Raptr's dot has a slow halo; a live project shows ↗ on hover and focus; footer links grow
+  an underline. Only transform and opacity, a strong ease-out, hover only on real pointers,
+  and fades with nothing moving for reduced motion.
+- **The projects:** Raptr, the studio's Minecraft client (unnamed and not released yet) and
+  EffectDupe (in the works). One that isn't out shows greyed, with its status and no link.
+
 ### Added
 
 - **xenastudios.co, rebuilt** after the 2026-12-12 reset: one page with the studio, Raptr

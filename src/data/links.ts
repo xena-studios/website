@@ -7,7 +7,7 @@ export interface Project {
   /** One short line, shown under the name. */
   what: string;
   href?: string;
-  /** For one that isn't out yet: "not released", "in the works". */
+  /** For one that isn't out yet, such as "not released". */
   status?: string;
 }
 
@@ -18,7 +18,6 @@ export const projects: Project[] = [
     what: "a minecraft launcher and client",
     status: "not released",
   },
-  { name: "effectdupe", what: "a minecraft server", status: "in the works" },
 ];
 
 export const elsewhere = [

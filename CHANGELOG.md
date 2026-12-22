@@ -5,6 +5,10 @@ All notable changes are listed here, newest first, following
 
 ## [Unreleased]
 
+### Removed
+
+- **EffectDupe** is off the page and its description: it's no longer in development.
+
 ### Changed
 
 - **The 404 page** is the home page's: the logo leads home, "404" in Ion Blue beside the

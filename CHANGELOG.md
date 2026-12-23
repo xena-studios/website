@@ -31,8 +31,8 @@ All notable changes are listed here, newest first, following
   Raptr's dot has a slow halo; a live project shows ↗ on hover and focus; footer links grow
   an underline. Only transform and opacity, a strong ease-out, hover only on real pointers,
   and fades with nothing moving for reduced motion.
-- **The projects:** Raptr, the studio's Minecraft client (not released yet) and
-  EffectDupe (in the works). One that isn't out shows greyed, with its status and no link.
+- **The projects:** Raptr and the studio's Minecraft client (not released yet). One that
+  isn't out shows its status beside its name.
 
 ### Added
 

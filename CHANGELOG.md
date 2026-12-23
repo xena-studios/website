@@ -11,10 +11,12 @@ All notable changes are listed here, newest first, following
 
 ### Changed
 
+- **Swoop** is the Minecraft client's name on the page and in its description. It isn't
+  released yet, so it still shows greyed with no link.
 - **The 404 page** is the home page's: the logo leads home, "404" in Ion Blue beside the
   line, then the way back as a link with its hover arrow, the footer, the sky
   and the arrival. Both pages share one layout (`src/layouts/Page.astro`).
-- **Build files** go in `/assets`, as on Raptr's and Marble's sites (it was `/_astro`), cached
+- **Build files** go in `/assets`, as on Raptr's and Swoop's sites (it was `/_astro`), cached
   for good by `public/_headers`. The footer's links and copyright share a baseline.
 - **Footer:** the copyright is in mono upper case, as the brand's footer rule says.
 - **The Worker is `xena-website`**, as the studio's Workers are named (it was
@@ -29,7 +31,7 @@ All notable changes are listed here, newest first, following
   Raptr's dot has a slow halo; a live project shows ↗ on hover and focus; footer links grow
   an underline. Only transform and opacity, a strong ease-out, hover only on real pointers,
   and fades with nothing moving for reduced motion.
-- **The projects:** Raptr, the studio's Minecraft client (unnamed and not released yet) and
+- **The projects:** Raptr, the studio's Minecraft client (not released yet) and
   EffectDupe (in the works). One that isn't out shows greyed, with its status and no link.
 
 ### Added

@@ -14,7 +14,7 @@ export interface Project {
 export const projects: Project[] = [
   { name: "raptr", what: "host game servers on your own computer", href: "https://raptr.dev" },
   {
-    name: "unnamed client",
+    name: "swoop",
     what: "a minecraft launcher and client",
     status: "not released",
   },

@@ -108,7 +108,7 @@ const npmDocs = new Map();
 async function npmDate(entry) {
   const [name, version] = split(entry);
   if (!npmDocs.has(name))
-    npmDocs.set(name, get(`https://registry.npmjs.org/${name.replace("/", "%2f")}`));
+    npmDocs.set(name, get(`https://registry.npmjs.org/${encodeURIComponent(name)}`));
   const time = (await npmDocs.get(name)).time?.[version];
   if (!time) throw new Error(`npm has no publish time for ${entry}`);
   return time;

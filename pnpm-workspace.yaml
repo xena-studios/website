@@ -7,3 +7,7 @@ allowBuilds:
 # Two-week rule, as in Raptr: never resolve a package version published less than 14 days
 # ago (in minutes). scripts/check-lock-age.mjs checks the same on pull requests.
 minimumReleaseAge: 20160
+# Security fixes svgo (through astro) doesn't ask for yet. Remove each once it does.
+overrides:
+  css-what@<8.1.0: 8.1.0
+  domutils@<4.1.0: 4.1.2

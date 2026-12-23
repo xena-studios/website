@@ -2,7 +2,7 @@
 # - build: Biome, astro check and the build;
 # - shellcheck on scripts/;
 # - on pull requests: the two-week rule for new versions in pnpm-lock.yaml
-#   (scripts/check-lock-age.mjs; the security-fix label allows a younger one) and DCO sign-off.
+#   (scripts/check-lock-age.ts; the security-fix label allows a younger one) and DCO sign-off.
 # A push to main then deploys xenastudios.co (deploy.yml).
 name: CI
 
@@ -73,7 +73,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           LOCK_AGE_OVERRIDE: ${{ contains(github.event.pull_request.labels.*.name, 'security-fix') && '1' || '' }}
-        run: node scripts/check-lock-age.mjs "$BASE"
+        run: node scripts/check-lock-age.ts "$BASE"
 
   dco:
     name: DCO sign-off

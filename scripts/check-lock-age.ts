@@ -4,7 +4,7 @@
 // <base> with the working tree and looks up each added or bumped version on crates.io
 // or npm. Fails when one is too new.
 //
-//   node scripts/check-lock-age.mjs <base commit>
+//   node scripts/check-lock-age.ts <base commit>
 //
 // LOCK_AGE_OVERRIDE=1 (CI sets it from the `security-fix` label) reports the new
 // versions without failing, for a security fix that can't wait. LOCK_AGE_DAYS changes
@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const base = process.argv[2];
 if (!base) {
-  console.error("usage: node scripts/check-lock-age.mjs <base commit>");
+  console.error("usage: node scripts/check-lock-age.ts <base commit>");
   process.exit(2);
 }
 const days = Number(process.env.LOCK_AGE_DAYS ?? 14);
@@ -25,10 +25,10 @@ const ua = "xena-lock-age-check (+https://xenastudios.co)";
 // Paths are the repository's, wherever this runs from.
 process.chdir(execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim());
 
-const CARGO_LOCKS = [];
-const PNPM_LOCKS = ["pnpm-lock.yaml"];
+const CARGO_LOCKS: string[] = [];
+const PNPM_LOCKS: string[] = ["pnpm-lock.yaml"];
 
-function atBase(path) {
+function atBase(path: string): string {
   try {
     return execFileSync("git", ["show", `${base}:${path}`], {
       encoding: "utf8",
@@ -39,11 +39,11 @@ function atBase(path) {
     return ""; // the file is new
   }
 }
-const nowText = (path) => (existsSync(path) ? readFileSync(path, "utf8") : "");
+const nowText = (path: string): string => (existsSync(path) ? readFileSync(path, "utf8") : "");
 
 /** crates.io packages in a Cargo.lock, as "name@version". */
-function cargoEntries(text) {
-  const out = new Set();
+function cargoEntries(text: string): Set<string> {
+  const out = new Set<string>();
   for (const block of text.split("[[package]]").slice(1)) {
     const name = block.match(/^name = "([^"]+)"/m)?.[1];
     const version = block.match(/^version = "([^"]+)"/m)?.[1];
@@ -60,8 +60,8 @@ function cargoEntries(text) {
 }
 
 /** Registry packages in a pnpm-lock.yaml's `packages:` section, as "name@version". */
-function pnpmEntries(text) {
-  const out = new Set();
+function pnpmEntries(text: string): Set<string> {
+  const out = new Set<string>();
   let inPackages = false;
   for (const line of text.split("\n")) {
     if (/^\S/.test(line)) inPackages = line.startsWith("packages:");
@@ -74,21 +74,21 @@ function pnpmEntries(text) {
 }
 
 /** Versions in any of the lockfiles now that none of them had at <base>. */
-function added(paths, parse) {
+function added(paths: string[], parse: (text: string) => Set<string>): string[] {
   const before = new Set(paths.flatMap((path) => [...parse(atBase(path))]));
   const after = new Set(paths.flatMap((path) => [...parse(nowText(path))]));
   return [...after].filter((entry) => !before.has(entry)).sort();
 }
 
-const split = (entry) => {
+const split = (entry: string): [name: string, version: string] => {
   const at = entry.lastIndexOf("@");
   return [entry.slice(0, at), entry.slice(at + 1)];
 };
 
-async function get(url) {
+async function get<T>(url: string): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(url, { headers: { "user-agent": ua, accept: "application/json" } });
-    if (res.ok) return res.json();
+    if (res.ok) return (await res.json()) as T;
     if (attempt >= 3 || (res.status < 500 && res.status !== 429)) {
       throw new Error(`${url}: ${res.status} ${res.statusText}`);
     }
@@ -96,28 +96,32 @@ async function get(url) {
   }
 }
 
-async function crateDate(entry) {
+async function crateDate(entry: string): Promise<string> {
   const [name, version] = split(entry);
-  const json = await get(
+  const json = await get<{ version: { created_at: string } }>(
     `https://crates.io/api/v1/crates/${encodeURIComponent(name)}/${encodeURIComponent(version)}`,
   );
   return json.version.created_at;
 }
 
-const npmDocs = new Map();
-async function npmDate(entry) {
+const npmDocs = new Map<string, Promise<{ time?: Record<string, string> }>>();
+async function npmDate(entry: string): Promise<string> {
   const [name, version] = split(entry);
-  if (!npmDocs.has(name))
-    npmDocs.set(name, get(`https://registry.npmjs.org/${encodeURIComponent(name)}`));
-  const time = (await npmDocs.get(name)).time?.[version];
+  const doc =
+    npmDocs.get(name) ??
+    get<{ time?: Record<string, string> }>(
+      `https://registry.npmjs.org/${encodeURIComponent(name)}`,
+    );
+  npmDocs.set(name, doc);
+  const time = (await doc).time?.[version];
   if (!time) throw new Error(`npm has no publish time for ${entry}`);
   return time;
 }
 
 /** Runs `fn` over `items`, a few at a time (crates.io asks for one request a second per
  * crawler; a lockfile change is a handful of versions). */
-async function each(items, limit, fn) {
-  const results = new Array(items.length);
+async function each<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results = new Array<R>(items.length);
   let next = 0;
   await Promise.all(
     Array.from({ length: Math.min(limit, items.length) }, async () => {
@@ -143,8 +147,8 @@ if (checks.length === 0) {
   process.exit(0);
 }
 
-const tooNew = [];
-const failed = [];
+const tooNew: string[] = [];
+const failed: string[] = [];
 await each(checks, 4, async ({ entry, where, date }) => {
   try {
     const published = new Date(await date(entry));

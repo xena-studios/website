@@ -35,7 +35,7 @@ A push to `main` deploys once CI passes (`.github/workflows/deploy.yml`), to the
 `xena-website` Worker (`wrangler.jsonc`; studio Workers are named `xena-…`), with
 `xenastudios.co` attached to it in Cloudflare. It needs, in the repository's `production`
 environment: the secret `CLOUDFLARE_API_TOKEN` (the Xena Studios account token
-`gh-website-deploy`: Workers Editor on that account, nothing else) and the variable
+`gh-website-deploy-2`: Workers Editor on that account, nothing else) and the variable
 `CLOUDFLARE_ACCOUNT_ID`. Until they're set, a deploy only warns. Redeploy by hand from
 Actions → Deploy → Run workflow.
 

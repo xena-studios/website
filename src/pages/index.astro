@@ -27,15 +27,6 @@ const description =
               </span>
               <span class="what">{p.what}</span>
             </a>
-            {p.more && (
-              <div class="more">
-                {p.more.map((m) => (
-                  <a class="out" href={m.href} aria-label={`${p.name} ${m.name}`}>
-                    {m.name}
-                  </a>
-                ))}
-              </div>
-            )}
           </li>
         ))
       }

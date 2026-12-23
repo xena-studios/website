@@ -10,8 +10,6 @@ export interface Project {
   href: string;
   /** For one that isn't out yet, such as "not released". */
   status?: string;
-  /** Its other sites, in a row under it. */
-  more?: { name: string; href: string }[];
 }
 
 export const projects: Project[] = [
@@ -19,21 +17,12 @@ export const projects: Project[] = [
     name: "raptr",
     what: "host game servers on your own computer",
     href: "https://raptr.dev",
-    more: [
-      { name: "docs", href: "https://raptr.dev/docs/" },
-      { name: "cloud", href: "https://cloud.raptr.dev" },
-      { name: "github", href: "https://github.com/xena-studios/raptr" },
-    ],
   },
   {
     name: "swoop",
     what: "a minecraft launcher and client",
     href: "https://swoopclient.com",
     status: "not released",
-    more: [
-      { name: "docs", href: "https://swoopclient.com/docs/" },
-      { name: "github", href: "https://github.com/xena-studios/swoop" },
-    ],
   },
   {
     name: "infusionmc",

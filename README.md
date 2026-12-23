@@ -25,9 +25,8 @@ pnpm build     # to dist/
 | Security headers (a strict CSP: no scripts, no inline styles) | [public/_headers](public/_headers)                                                                                                                                                                                                          |
 
 Add a project to `projects` in `links.ts`. The first one is lit; one that isn't out yet
-has a `status` ("not released", "in the works") beside its name. `more` is the row of its
-other sites. Colours, type and the horizon follow the
-[brand](https://github.com/xena-studios/brand#the-studio).
+has a `status` ("not released", "in the works") beside its name. Colours, type and
+the horizon follow the [brand](https://github.com/xena-studios/brand#the-studio).
 
 ## Deploying
 

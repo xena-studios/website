@@ -12,7 +12,7 @@ All notable changes are listed here, newest first, following
 ### Changed
 
 - **Swoop** is the Minecraft client's name on the page and in its description. It isn't
-  released yet, so it still shows greyed with no link.
+  released yet, and says so beside its name, but now links to swoopclient.com.
 - **The 404 page** is the home page's: the logo leads home, "404" in Ion Blue beside the
   line, then the way back as a link with its hover arrow, the footer, the sky
   and the arrival. Both pages share one layout (`src/layouts/Page.astro`).
@@ -36,6 +36,10 @@ All notable changes are listed here, newest first, following
 
 ### Added
 
+- **InfusionMC**, the studio's Minecraft survival server, is on the page and in its
+  description, in the works, with a link to infusionmc.net.
+- **Each project's other sites** are in a row under it: Raptr's docs, cloud and source, and
+  Swoop's docs and source.
 - **xenastudios.co, rebuilt** after the 2026-12-12 reset: one page with the studio, Raptr
   (the app, Raptr Cloud and its docs) and the brand repository, and links to GitHub and
   email. JetBrains Mono, Ion Blue on deep space, the brand's horizon; no client JavaScript

@@ -4,7 +4,7 @@ import { projects } from "../data/links";
 import Page from "../layouts/Page.astro";
 
 const description =
-  "Xena Studios makes tools for hosting and playing games: Raptr, and Swoop, a Minecraft client.";
+  "Xena Studios makes tools for hosting and playing games: Raptr, the Minecraft client Swoop, and the Minecraft server InfusionMC.";
 ---
 
 <Page title="Xena Studios" description={description} path="/">
@@ -18,22 +18,22 @@ const description =
       {
         projects.map((p, i) => (
           <li>
-            {p.href ? (
-              <a class:list={["item", { lead: i === 0 }]} href={p.href}>
-                <span class="name">
-                  {p.name}
-                  {i === 0 && <span class="dot" aria-hidden="true" />}
-                  <span class="go" aria-hidden="true">↗</span>
-                </span>
-                <span class="what">{p.what}</span>
-              </a>
-            ) : (
-              <div class="item off">
-                <span class="name">
-                  {p.name}
-                  <span class="status">{p.status}</span>
-                </span>
-                <span class="what">{p.what}</span>
+            <a class:list={["item", { lead: i === 0 }]} href={p.href}>
+              <span class="name">
+                {p.name}
+                {i === 0 && <span class="dot" aria-hidden="true" />}
+                {p.status && <span class="status">{p.status}</span>}
+                <span class="go" aria-hidden="true">↗</span>
+              </span>
+              <span class="what">{p.what}</span>
+            </a>
+            {p.more && (
+              <div class="more">
+                {p.more.map((m) => (
+                  <a class="out" href={m.href} aria-label={`${p.name} ${m.name}`}>
+                    {m.name}
+                  </a>
+                ))}
               </div>
             )}
           </li>

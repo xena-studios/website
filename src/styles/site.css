@@ -198,12 +198,17 @@ h1 {
   opacity: 0;
 }
 
-/* One that isn't out yet: greyed, not a link, with its status. */
-.item.off {
-  color: var(--faint);
-  cursor: default;
+/* A project's other sites, in a row under it. */
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
+/* Beside the name of one that isn't out yet. */
 .status {
   padding: 0.125rem 0.5rem;
   border: 1px solid var(--line);

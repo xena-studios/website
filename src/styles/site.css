@@ -10,8 +10,8 @@
   --muted: #8a93a6;
   --text: #edf1f7;
   --accent: #5cb4ff;
-  /* Quieter than muted, for secondary lines; still 4.6:1 on void. */
-  --faint: #6f788b;
+  /* Quieter than muted, for secondary lines; still 4.7:1 over the glow and 4.9:1 on the horizon. */
+  --faint: #788194;
 
   /* Motion. A strong ease-out for anything arriving or answering a pointer. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -196,16 +196,6 @@ h1 {
   border-radius: 50%;
   background: var(--accent);
   opacity: 0;
-}
-
-/* A project's other sites, in a row under it. */
-.more {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin-top: 0.5rem;
-  font-size: 0.8125rem;
-  color: var(--muted);
 }
 
 /* Beside the name of one that isn't out yet. */

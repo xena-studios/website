@@ -7,6 +7,7 @@ All notable changes are listed here, newest first, following
 
 ### Removed
 
+- **InfusionMC** is off the page and its description: it's no longer in development.
 - **EffectDupe** is off the page and its description: it's no longer in development.
 - **The row of links under each project** (docs, cloud, source): each project links to its site
   only.
@@ -40,8 +41,6 @@ All notable changes are listed here, newest first, following
 
 ### Added
 
-- **InfusionMC**, the studio's Minecraft survival server, is on the page and in its
-  description, in the works, with a link to infusionmc.net.
 - **xenastudios.co, rebuilt** after the 2026-12-12 reset: one page with the studio, Raptr
   (the app, Raptr Cloud and its docs) and the brand repository, and links to GitHub and
   email. JetBrains Mono, Ion Blue on deep space, the brand's horizon; no client JavaScript

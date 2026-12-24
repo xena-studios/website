@@ -24,12 +24,6 @@ export const projects: Project[] = [
     href: "https://swoopclient.com",
     status: "not released",
   },
-  {
-    name: "infusionmc",
-    what: "a minecraft survival server",
-    href: "https://infusionmc.net",
-    status: "in the works",
-  },
 ];
 
 export const elsewhere = [
